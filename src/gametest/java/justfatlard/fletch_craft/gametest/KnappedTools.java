@@ -48,6 +48,8 @@ public final class KnappedTools implements FabricClientGameTest {
 					expect(level, name + "_shovel", 3, null, x, null, null, stick, null, null, stick, null);
 					expect(level, name + "_hoe", 3, x, x, null, null, stick, null, null, stick, null);
 					expect(level, name + "_hoe", 3, x, x, null, stick, null, null, stick, null, null);
+					expect(level, name + "_spear", 3, null, null, x, null, stick, null, stick, null, null);
+					expect(level, name + "_spear", 3, x, null, null, null, stick, null, null, null, stick);
 					expect(level, name + "_throwing_knife", 3, x, null, null, stick, null, null, null, null, null);
 					expect(level, null, 3, x, x, null, x, stick, null, x, stick, null);
 				}

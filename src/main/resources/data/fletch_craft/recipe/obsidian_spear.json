@@ -1,0 +1,21 @@
+{
+  "type": "fletch_craft:fletching",
+  "group": "spears",
+  "width": 3,
+  "height": 3,
+  "ingredients": [
+    "",
+    "",
+    "minecraft:obsidian",
+    "",
+    "minecraft:stick",
+    "",
+    "minecraft:stick",
+    "",
+    ""
+  ],
+  "result": {
+    "id": "fletch_craft:obsidian_spear",
+    "count": 1
+  }
+}

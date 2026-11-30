@@ -1,6 +1,6 @@
 # Fletch Craft
 
-A Fabric mod that turns the fletching table into a crafting bench of its own, for arrows, bows, crossbows, flint and obsidian tools, throwing knives and wood processing.
+A Fabric mod that turns the fletching table into a crafting bench of its own, for arrows, bows, crossbows, flint and obsidian tools and spears, throwing knives and wood processing.
 
 ![The fletching table as a bench: three columns of flint, stick and feather make twenty-four arrows](screenshots/arrow-bench.png)
 
@@ -31,6 +31,7 @@ Layouts are rows from top to bottom, `_` an empty cell. Anything that fits in a 
 | Flint / Obsidian Axe | head head / head stick / _ stick |
 | Flint / Obsidian Shovel | head / stick / stick |
 | Flint / Obsidian Hoe | head head / _ stick / _ stick |
+| Flint / Obsidian Spear | _ _ head / _ stick _ / stick _ _ |
 | 2 Flint / Obsidian Throwing Knives | head / stick |
 
 "head" is flint for the flint version and obsidian for the obsidian one.
@@ -39,7 +40,7 @@ All of these are datapack recipes under `data/fletch_craft/recipe/`, so a server
 
 ## Flint And Obsidian Tools
 
-The tools and knives come only from the fletching table.
+The tools, spears and knives come only from the fletching table.
 
 | | Mines like | Durability | Speed | Enchantability | Repaired with |
 |---|---|---|---|---|---|
@@ -47,6 +48,8 @@ The tools and knives come only from the fletching table.
 | Obsidian | iron | 200 | 7 | 22 (as gold) | obsidian |
 
 For comparison, stone tools have 131 durability and speed 4, iron 250 and 6.
+
+A flint spear charges and stabs like a stone spear, an obsidian one like an iron spear.
 
 Right-click a throwing knife to throw it. A flint knife hits for 4 damage, obsidian for 6. A knife drops where it lands, but one in five that hits a mob shatters.
 
