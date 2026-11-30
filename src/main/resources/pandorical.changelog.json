@@ -1,9 +1,12 @@
 {
 	"overview": [
-		"Makes the fletching table a working bench of its own: arrows, bows, crossbows, flint and obsidian tools, and wood processing, at better rates than a crafting table gives.",
+		"Makes the fletching table a working bench of its own: arrows, bows, crossbows, flint and obsidian tools and spears, and wood processing, at better rates than a crafting table gives.",
 		"Every recipe is a JSON file, so a datapack can change any of them."
 	],
 	"versions": {
+		"2.2.0": [
+			"Flint and obsidian spears, made only at the fletching table: flint charges like a stone spear, obsidian like an iron one."
+		],
 		"2.1.6": [
 			"Describes itself in one short line of what it adds."
 		],
