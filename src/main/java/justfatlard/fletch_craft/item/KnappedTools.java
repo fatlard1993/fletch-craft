@@ -21,7 +21,7 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * Flint and obsidian tools and throwing knives. None of them has a workbench recipe: the only
+ * Flint and obsidian tools, spears and throwing knives. None of them has a workbench recipe: the only
  * recipes that make them are fletching ones, so the fletching table is the only place they come
  * from.
  */
@@ -54,12 +54,13 @@ public final class KnappedTools {
 
     public static void register() {
         List<Item> tools = new ArrayList<>();
-        List<Item> knives = new ArrayList<>();
+        List<Item> weapons = new ArrayList<>();
 
         for (Knapped stone : Knapped.values()) {
             tools.add(tool(stone, "axe", Item.Properties::axe, stone.axeDamage, stone.axeSpeed));
             tools.add(tool(stone, "shovel", Item.Properties::shovel, Knapped.SHOVEL_DAMAGE, Knapped.SHOVEL_SPEED));
             tools.add(tool(stone, "hoe", Item.Properties::hoe, stone.hoeDamage, stone.hoeSpeed));
+            weapons.add(spear(stone));
 
             String name = stone.name + "_throwing_knife";
             if (PandoricalApi.isAvailable()) {
@@ -71,7 +72,7 @@ public final class KnappedTools {
                 new ThrowingKnifeItem(stone.knifeDamage,
                     new Item.Properties().setId(itemKey(name)).stacksTo(KNIFE_STACK)));
             KNIVES.put(stone, knife);
-            knives.add(knife);
+            weapons.add(knife);
         }
 
         Registry.register(BuiltInRegistries.ENTITY_TYPE, id("throwing_knife"), THROWING_KNIFE);
@@ -79,7 +80,7 @@ public final class KnappedTools {
         if (PandoricalApi.isAvailable()) PandoricalApi.content().registerModAssets(FletchCraft.MOD_ID);
 
         CreativeModeTabEvents.modifyOutputEvent(TOOLS_TAB).register(entries -> tools.forEach(entries::accept));
-        CreativeModeTabEvents.modifyOutputEvent(COMBAT_TAB).register(entries -> knives.forEach(entries::accept));
+        CreativeModeTabEvents.modifyOutputEvent(COMBAT_TAB).register(entries -> weapons.forEach(entries::accept));
     }
 
     private static Item tool(Knapped stone, String kind, Shape shape, float damage, float speed) {
@@ -94,6 +95,18 @@ public final class KnappedTools {
         }
         return Registry.register(BuiltInRegistries.ITEM, itemKey(name),
             new Item(shape.apply(new Item.Properties().setId(itemKey(name)), stone.material, damage, speed)));
+    }
+
+    private static Item spear(Knapped stone) {
+        String name = stone.name + "_spear";
+        if (PandoricalApi.isAvailable()) {
+            PandoricalApi.content().registerItem(FletchCraft.MOD_ID + ":" + name, new ItemRegistration()
+                .model(FletchCraft.MOD_ID + ":item/" + name)
+                .spear(stone.material, stone.spear)
+                .maxStackSize(1));
+        }
+        return Registry.register(BuiltInRegistries.ITEM, itemKey(name),
+            new Item(stone.spear.apply(new Item.Properties().setId(itemKey(name)), stone.material)));
     }
 
     private static Identifier id(String path) {
