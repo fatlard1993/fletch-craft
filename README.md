@@ -55,7 +55,7 @@ Right-click a throwing knife to throw it. A flint knife hits for 4 damage, obsid
 
 ## Village Quests
 
-With [village-quests](https://github.com/fatlard1993/village-quests) installed, a fletcher teaches the table in a run of lessons: twelve flint from gravel, nine string from wool, thirty-two arrows made on the table, and a crossbow made on the table.
+With [village-quests](https://github.com/fatlard1993/village-quests) installed, a fletcher teaches the table in a run of lessons: twelve flint from gravel, a log stripped on the table with no axe, nine string from wool, thirty-two arrows made on the table, and a crossbow made on the table.
 
 ## Pandorical
 
