@@ -1,5 +1,6 @@
 {
   "demo": {
+    "guide": { "name": "Fletcher", "disguise": "minecraft:villager" },
     "name": "Fletch Craft",
     "icon": "fletch_craft:flint_throwing_knife",
     "about": [
