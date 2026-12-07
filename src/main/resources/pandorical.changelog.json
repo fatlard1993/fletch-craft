@@ -4,6 +4,9 @@
 		"Every recipe is a JSON file, so a datapack can change any of them."
 	],
 	"versions": {
+		"2.2.3": [
+			"The demo's guide is Fletcher as a villager, where npcd is installed."
+		],
 		"2.2.2": [
 			"Builds against Fabric API 0.168.0 and Loader 0.20.1, the suite's pin."
 		],
