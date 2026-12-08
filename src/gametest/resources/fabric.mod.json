@@ -11,7 +11,8 @@
 			"justfatlard.fletch_craft.gametest.SmokeTest",
 			"justfatlard.fletch_craft.gametest.Showcase",
 			"justfatlard.fletch_craft.gametest.KnappedTools",
-			"justfatlard.fletch_craft.gametest.RecipeBookPlacement"
+			"justfatlard.fletch_craft.gametest.RecipeBookPlacement",
+			"justfatlard.fletch_craft.gametest.CreativeTabPlacing"
 		]
 	},
 	"depends": {
