@@ -4,6 +4,9 @@
 		"Every recipe is a JSON file, so a datapack can change any of them."
 	],
 	"versions": {
+		"2.2.5": [
+			"Runs on Minecraft 26.4, and builds against Fabric API 0.169.2 and Loader 0.20.1, the suite's pin."
+		],
 		"2.2.4": [
 			"The flint and obsidian tools and weapons sit beside the stone and iron ones in the creative tabs, and the throwing knives after the trident, instead of at the ends of the tabs."
 		],
