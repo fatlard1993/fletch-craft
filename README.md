@@ -1,6 +1,6 @@
 # Fletch Craft
 
-A Fabric mod that turns the fletching table into a crafting bench of its own, for arrows, bows, crossbows, flint and obsidian tools and spears, throwing knives and wood processing.
+The fletching table becomes a bench of its own, for arrows, bows, crossbows, flint and obsidian tools and spears, throwing knives and wood processing.
 
 ![The fletching table as a bench: three columns of flint, stick and feather make twenty-four arrows](screenshots/arrow-bench.png)
 
@@ -36,8 +36,6 @@ Layouts are rows from top to bottom, `_` an empty cell. Anything that fits in a 
 
 "head" is flint for the flint version and obsidian for the obsidian one.
 
-All of these are datapack recipes under `data/fletch_craft/recipe/`, so a server can add, remove or change them. A fletching recipe is a `width`, a `height` and its `ingredients` read row by row, with `""` for an empty cell.
-
 ## Flint And Obsidian Tools
 
 The tools, spears and knives come only from the fletching table.
@@ -57,14 +55,20 @@ Right-click a throwing knife to throw it. A flint knife hits for 4 damage, obsid
 
 With [village-quests](https://github.com/fatlard1993/village-quests) installed, a fletcher teaches the table in a run of lessons: twelve flint from gravel, a log stripped on the table with no axe, nine string from wool, thirty-two arrows made on the table, and a crossbow made on the table.
 
-## Pandorical
+## For server owners
 
-Fletch Craft goes on the server only, and **Pandorical is required there and on every player's client**: the flint and obsidian tools and knives are new items, and a client without Pandorical has no entry for them. A player without Pandorical who right-clicks a fletching table is told "Fletching requires Pandorical." and no bench opens.
+### Pandorical
 
-## Development
+Fletch Craft goes on the server only, and **Pandorical is required there and on every player's client**: the flint and obsidian tools and knives are new items, and a Java client without Pandorical has no entry for them and is refused at the door. A Bedrock player let in through [Pandorical Geyser](https://github.com/fatlard1993/pandorical-geyser) who right-clicks a fletching table is told "Fletching requires Pandorical." and no bench opens.
+
+### Datapacks
+
+The fletching recipes are datapack recipes under `data/fletch_craft/recipe/`, so a server can add, remove or change them. A fletching recipe is a `width`, a `height` and its `ingredients` read row by row, with `""` for an empty cell.
+
+### Development
 
 Installing is in [DEVELOPMENT.md](DEVELOPMENT.md).
 
-## License
+### License
 
 MIT, see [LICENSE](LICENSE).

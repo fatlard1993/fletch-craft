@@ -1,8 +1,9 @@
 {
 	"overview": [
 		"Makes the fletching table a working bench of its own: arrows, bows, crossbows, flint and obsidian tools and spears, and wood processing, at better rates than a crafting table gives.",
-		"Every recipe is a JSON file, so a datapack can change any of them."
+		"Vanilla gives the fletcher a table that does nothing; this gives it a trade."
 	],
+	"group": "Storage and crafting",
 	"versions": {
 		"2.2.5": [
 			"Runs on Minecraft 26.4, and builds against Fabric API 0.169.2 and Loader 0.20.1, the suite's pin."
@@ -51,8 +52,7 @@
 		],
 		"1.0.0": [
 			"The fletching table becomes functional: arrows, spectral arrows, bows, crossbows, targets.",
-			"Stripping wood, sticks, wool into string, gravel into flint.",
-			"Server side, so a vanilla client can join and use it."
+			"Stripping wood, sticks, wool into string, gravel into flint."
 		]
 	}
 }

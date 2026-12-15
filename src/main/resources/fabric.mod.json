@@ -6,7 +6,7 @@
 	],
 	"version": "${version}",
 	"name": "Fletch Craft",
-	"description": "The fletching table as a crafting station for arrows and bows",
+	"description": "The fletching table as a bench of its own: arrows, bows, flint and obsidian tools, throwing knives",
 	"authors": [
 		"justfatlard"
 	],
