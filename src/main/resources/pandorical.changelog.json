@@ -5,9 +5,6 @@
 	],
 	"group": "Storage and crafting",
 	"versions": {
-		"2.2.5": [
-			"Runs on Minecraft 26.4."
-		],
 		"2.2.4": [
 			"The flint and obsidian tools and weapons sit beside the stone and iron ones in the creative tabs, and the throwing knives after the trident, instead of at the ends of the tabs."
 		],
