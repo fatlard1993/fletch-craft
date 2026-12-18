@@ -6,7 +6,7 @@ The fletching table becomes a bench of its own, for arrows, bows, crossbows, fli
 
 ![The fletching table as a bench: three columns of flint, stick and feather make twenty-four arrows](screenshots/arrow-bench.png)
 
-## The Bench
+## The bench
 
 Right-click a fletching table to open a 3x3 grid and a result slot, laid out like a crafting table. Every recipe also works flipped left to right, and a fletching recipe picked in the recipe book is laid out in the grid from your inventory: one set with a click, as many sets as you can afford (up to a full stack in each slot) with a shift-click.
 
@@ -38,7 +38,7 @@ Layouts are rows from top to bottom, `_` an empty cell. Anything that fits in a 
 
 "head" is flint for the flint version and obsidian for the obsidian one.
 
-## Flint And Obsidian Tools
+## Flint and obsidian tools
 
 The tools, spears and knives come only from the fletching table.
 
@@ -55,13 +55,13 @@ Right-click a throwing knife to throw it. A flint knife hits for 4 damage, obsid
 
 ## Village Quests
 
-With [village-quests](https://github.com/fatlard1993/village-quests) installed, a fletcher teaches the table in a run of lessons: twelve flint from gravel, a log stripped on the table with no axe, nine string from wool, thirty-two arrows made on the table, and a crossbow made on the table.
+With [Village Quests](https://github.com/fatlard1993/village-quests) installed, a fletcher teaches the table in a run of lessons: twelve flint from gravel, a log stripped on the table with no axe, nine string from wool, thirty-two arrows made on the table, and a crossbow made on the table.
 
 ## For server owners
 
 ### Pandorical
 
-Fletch Craft goes on the server only, and **Pandorical is required there and on every player's client**: the flint and obsidian tools and knives are new items, and a Java client without Pandorical has no entry for them and is refused at the door. A Bedrock player let in through [Pandorical Geyser](https://github.com/fatlard1993/pandorical-geyser) who right-clicks a fletching table is told "Fletching requires Pandorical." and no bench opens.
+Fletch Craft goes on the server only, with [Fabric API](https://modrinth.com/mod/fabric-api), and **[Pandorical](https://github.com/fatlard1993/pandorical) is required there and on every player's client**: the flint and obsidian tools and knives are new items, and a Java client without Pandorical has no entry for them and is refused at the door. A Bedrock player let in through [Pandorical Geyser](https://github.com/fatlard1993/pandorical-geyser) who right-clicks a fletching table is told "Fletching requires Pandorical." and no bench opens.
 
 ### Datapacks
 
