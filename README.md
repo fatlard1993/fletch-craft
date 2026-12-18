@@ -4,7 +4,7 @@
 
 The fletching table becomes a bench of its own, for arrows, bows, crossbows, flint and obsidian tools and spears, throwing knives and wood processing.
 
-![The fletching table as a bench: three columns of flint, stick and feather make twenty-four arrows](screenshots/arrow-bench.png)
+![The fletching table as a bench: three rows of flint, stick and feather make twenty-four arrows](screenshots/arrow-bench.png)
 
 ## The bench
 
