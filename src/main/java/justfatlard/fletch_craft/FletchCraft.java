@@ -169,7 +169,6 @@ public class FletchCraft implements ModInitializer {
                 return slot != 0;
             }
         };
-        craftingContainers.put(player.getUUID(), container);
 
         // A bench, and nothing else on it - and the bench is vanilla's own.
         //
@@ -222,6 +221,9 @@ public class FletchCraft implements ModInitializer {
         // picked up. Marking it read-only here would refuse the pickup too, which is what the
         // "Take" button underneath used to be for.
         PandoricalApi.screens().openContainer(player, builder.build(), container, Set.of());
+        // Registered only now: opening tears down the bench the player had open, and that
+        // teardown empties whichever grid it finds under the player's UUID.
+        craftingContainers.put(player.getUUID(), container);
     }
 
     /** Three by three, the box the recipes are read into and laid out in. */
