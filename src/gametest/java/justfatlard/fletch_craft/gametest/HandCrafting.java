@@ -8,7 +8,9 @@ import net.fabricmc.fabric.api.client.gametest.v1.context.TestServerConnection;
 import net.fabricmc.fabric.api.client.gametest.v1.context.TestServerContext;
 import net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContext;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ContainerInput;
@@ -17,10 +19,13 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.Vec3;
 
 /**
  * A recipe laid out by hand, one right-click per cell, shows its result and gives it up when
- * taken, spending one of each ingredient: a three-by-three recipe and a two-wide one alike.
+ * taken, spending one of each ingredient: a three-by-three recipe and a two-wide one alike, and
+ * on a bench opened again while it was still open.
  */
 public final class HandCrafting implements FabricClientGameTest {
 
@@ -47,6 +52,18 @@ public final class HandCrafting implements FabricClientGameTest {
 				craft(player, menu, "arrows", Items.ARROW, 24, new Item[] { f, f, f, k, k, k, e, e, e });
 				// Two wide, laid in the right-hand two columns: the box can sit anywhere in the grid
 				craft(player, menu, "a bow", Items.BOW, 1, new Item[] { null, k, t, null, k, t, null, k, t });
+			});
+
+			// The old bench's teardown runs inside the new one's opening, and must leave the new grid be
+			server.runOnServer(s -> {
+				ServerPlayer player = connection.getServerPlayer();
+				AbstractContainerMenu was = player.containerMenu;
+				player.gameMode.useItemOn(player, s.overworld(), ItemStack.EMPTY, InteractionHand.MAIN_HAND,
+					new BlockHitResult(Vec3.atCenterOf(at), Direction.UP, at, false));
+				if (player.containerMenu == was) throw new AssertionError("the bench did not open again while open");
+				Item f = Items.FLINT, k = Items.STICK, e = Items.FEATHER;
+				craft(player, player.containerMenu, "arrows on a bench opened again", Items.ARROW, 24,
+					new Item[] { f, f, f, k, k, k, e, e, e });
 			});
 		}
 	}
