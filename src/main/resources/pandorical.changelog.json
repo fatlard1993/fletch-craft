@@ -5,6 +5,9 @@
 	],
 	"group": "Storage and crafting",
 	"versions": {
+		"2.2.9": [
+			"A block of wool comes apart into four string on the fletching table, not nine, so string and wool no longer make more of each other."
+		],
 		"2.2.8": [
 			"The readme shows the mod at work in pictures that each earn their place, cropped to their subject and no heavier than a readme needs."
 		],
