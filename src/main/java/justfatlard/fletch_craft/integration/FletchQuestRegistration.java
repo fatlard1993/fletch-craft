@@ -99,15 +99,15 @@ public final class FletchQuestRegistration {
 				Items.STRIPPED_OAK_LOG, FletchQuestRegistration::isStripped, 6),
 
 			new LessonApi.Lesson(
-				"String now. Nine of it. And I do not want you out in the dark at it. There is a shorter way and you are standing next "
+				"String now. Four of it. And I do not want you out in the dark at it. There is a shorter way and you are standing next "
 					+ "to it every day.",
-				"bring {name} nine string",
+				"bring {name} four string",
 				"Wool is string. One block of it, on the table.",
 				"*winds it round two fingers* Wool. A block of wool on the table comes apart into string. You have been going out after "
 					+ "spiders in the dark for a thing the shepherd grows on the hoof and shears off twice a season.",
 				"Which changes what a sheep is for. Everyone keeps them for the colour and the beds. They are a string farm that walks "
 					+ "itself home at night.",
-				Items.STRING, atLeast(Items.STRING, 9), 8),
+				Items.STRING, atLeast(Items.STRING, 4), 8),
 
 			new LessonApi.Lesson(
 				"Arrows. Thirty-two of them, and I want them made on the table, not at a bench. You will see the difference in the count "

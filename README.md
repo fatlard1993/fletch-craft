@@ -26,7 +26,7 @@ Fletching recipes cannot be made at a crafting table; asking for one there says 
 
 ## Village Quests
 
-With [Village Quests](https://github.com/fatlard1993/village-quests) installed, a fletcher teaches the table in a run of lessons: twelve flint from gravel, a log stripped on the table with no axe, nine string from wool, thirty-two arrows made on the table, and a crossbow made on the table.
+With [Village Quests](https://github.com/fatlard1993/village-quests) installed, a fletcher teaches the table in a run of lessons: twelve flint from gravel, a log stripped on the table with no axe, four string from a block of wool, thirty-two arrows made on the table, and a crossbow made on the table.
 
 ## For server owners
 

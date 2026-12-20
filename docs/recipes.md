@@ -11,7 +11,7 @@ Layouts are rows from top to bottom, `_` an empty cell. Anything that fits in a 
 | Crossbow | stick, iron nugget, stick / string, stick, string |
 | Target | redstone / hay bale |
 | 3 Flint | 4 gravel in a 2x2 square |
-| 9 String | 1 wool, any colour |
+| 4 String | 1 wool, any colour |
 | Stripped log | 1 log or stem of any wood, or a bamboo block |
 | 16 Sticks | 1 stripped log or stem |
 | 3 Sticks | 1 plank, any wood |
