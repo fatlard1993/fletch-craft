@@ -49,27 +49,29 @@ public final class FletchQuestRegistration {
 			lessons(),
 			new LessonApi.Openings(
 				LessonApi.lines(
-					"{former} is gone. They had you part-way through and I would rather not let it lapse. ",
-					"You were learning off {former}, weren't you. I'd not have said anything while they were here. Since they aren't: ",
-					"*pulls a stool over* {former}'s student. I know about where they got you to. "),
+					"{former} has died, and I'm sorry. They were teaching you to use a fletching table, and I can teach you "
+						+ "the rest. ",
+					"I know {former} was teaching you fletching. I can carry on now that they've died. ",
+					"You were {former}'s student. I'll start from where they stopped. "),
 				LessonApi.lines(
-					"Table's free when you want the next one.",
-					"*nods at the table* Another whenever you like.",
-					"There's one more waiting. No rush about it."),
+					"I've got your next fletching lesson ready. Ask me for work when you want it.",
+					"I can teach you something else about the fletching table. Ask me for work when you're ready.",
+					"There's another fletching lesson for you. Ask me for work whenever you like."),
 				LessonApi.lines(
-					"{former} is gone. Their table is still in there. Still nobody touching it.",
-					"You'll have heard about {former}. They were showing you what the table does, weren't they."),
+					"{former} has died. They were teaching you fletching, weren't they? I can teach you the rest if you ask me "
+						+ "for work.",
+					"I heard about {former}. I'm a fletcher too, so ask me for work if you want to finish your lessons."),
 				LessonApi.lines(
-					"*sees you glance at the table* You know what that is. Most people think it's furniture.",
-					"You're carrying flint and you've no gravel on you. That says you know where flint comes from.",
-					"{mentor} taught you. Course they did. They start everyone on the gravel.")),
+					"You know how to use a fletching table! Most people think it's only for show.",
+					"I hear you know how to turn gravel into flint. It's useful, isn't it?",
+					"{mentor} taught you fletching, didn't they? They're a good teacher.")),
 			new LessonApi.Hooks() {
 				@Override
 				public void onGraduate(ServerPlayer player, ServerLevel world, LessonApi.Teacher teacher) {
 					teacher.give(new ItemStack(Items.FLETCHING_TABLE));
-					teacher.says("Take a table of your own. I have watched too many people walk past mine.");
-					teacher.laterInTheVillage("There is a fletching table out by the woodpile now that was not there last week, "
-						+ "with a pile of gravel beside it and the gravel going down.", 0);
+					teacher.says("Here's a fletching table of your own. You've earned it!");
+					teacher.laterInTheVillage("I heard you finished all the fletching lessons. You'll never run out of arrows "
+						+ "now!", 0);
 				}
 			}));
 	}
@@ -77,59 +79,54 @@ public final class FletchQuestRegistration {
 	private static List<LessonApi.Lesson> lessons() {
 		return List.of(
 			new LessonApi.Lesson(
-				"I need flint and I am too old to smash gravel and pray. The table in my house. You have walked past it a hundred "
-					+ "times. Right-click it. Four gravel in, three flint out, every time. Bring me twelve and I will say no more about it.",
-				"bring {name} twelve flint: four gravel makes three, on their table",
-				"Four gravel, three flint. Every time. There is no other recipe for flint.",
-				"*counts them* Good. Now understand what you just did, because it is the only reliable flint there is. The game has no "
-					+ "recipe for it at all. You break gravel and you hope, and one in ten gives you anything.",
-				"And the table is not furniture. It is a bench with its own board and its own list of things it will make, and it has "
-					+ "been sitting in every fletcher's house since before I was born with nobody laying a hand on it.",
+				"I need 12 flint, and I'll show you an easy way to get it. Right-click a fletching table and put in 4 gravel, "
+					+ "and you get 3 flint every time. There's a table where I work. So 16 gravel is enough for all 12.",
+				"bring {name} 12 flint. 4 gravel makes 3 flint on a fletching table",
+				"Thank you! That's 12 flint.",
+				"When you dig up gravel, only about one block in ten drops flint. On the fletching table, 4 gravel always "
+					+ "gives you 3.",
+				"You can right-click any fletching table to use it, like a crafting table. It has its own recipes, and I'll "
+					+ "show you some more of them.",
 				Items.FLINT, atLeast(Items.FLINT, 12), 6),
 
 			new LessonApi.Lesson(
-				"Next: bring me a stripped log. Any wood. And I want you to do it without an axe. Do not go buying one, do not go "
-					+ "wearing one out. Put the log on the table.",
-				"bring {name} a stripped log, no axe",
-				"The table strips wood. No axe, no edge worn down, no bark left over.",
-				"*runs a thumb along it* There. The table does that. Put any log on it, bamboo too, and it comes back stripped. No axe, "
-					+ "nothing worn down, no waiting on a tool you would rather keep sharp.",
-				"And while you have wood on the board: it makes sticks better than a bench does. A plank gives three sticks there against "
-					+ "two at a crafting table. Half again, on the one thing you burn most of.",
+				"Would you bring me a stripped log? Any wood will do. You don't need an axe for it: put a log on the fletching "
+					+ "table and it comes out stripped.",
+				"bring {name} a stripped log, made on a fletching table",
+				"Thank you! That's just what I wanted.",
+				"The fletching table strips any kind of log, and blocks of bamboo too. It saves wearing out your axe.",
+				"It's good for sticks as well. One plank makes 3 sticks on the fletching table, but only 2 on a crafting table.",
 				Items.STRIPPED_OAK_LOG, FletchQuestRegistration::isStripped, 6),
 
 			new LessonApi.Lesson(
-				"String now. Four of it. And I do not want you out in the dark at it. There is a shorter way and you are standing next "
-					+ "to it every day.",
-				"bring {name} four string",
-				"Wool is string. One block of it, on the table.",
-				"*winds it round two fingers* Wool. A block of wool on the table comes apart into string. You have been going out after "
-					+ "spiders in the dark for a thing the shepherd grows on the hoof and shears off twice a season.",
-				"Which changes what a sheep is for. Everyone keeps them for the colour and the beds. They are a string farm that walks "
-					+ "itself home at night.",
+				"I need 4 string. You don't have to fight spiders for it: put a block of wool on the fletching table and it "
+					+ "turns into 4 string.",
+				"bring {name} 4 string. A block of wool makes 4 on a fletching table",
+				"Thank you! That's enough string.",
+				"Any color of wool turns into string on the fletching table. You need string for bows and fishing rods.",
+				"So if you keep a few sheep and shear them, you'll always have string, and you won't have to go out at night "
+					+ "for it.",
 				Items.STRING, atLeast(Items.STRING, 4), 8),
 
 			new LessonApi.Lesson(
-				"Arrows. Thirty-two of them, and I want them made on the table, not at a bench. You will see the difference in the count "
-					+ "before I have to explain it.",
-				"bring {name} thirty-two arrows, made on the table",
-				"Three flint, three sticks, three feathers. Twenty-four arrows, not twelve.",
-				"*fans them out* Three of each and you get twenty-four. At a bench those same three feathers get you twelve. Twice the "
-					+ "arrow out of the same bird.",
-				"And feathers are the whole of it. Flint you now have as much of as you have gravel, sticks are wood, but every arrow in "
-					+ "the world is waiting on a chicken. Anything that stretches a feather further is the only saving that matters.",
+				"Would you make me 32 arrows? Make them on the fletching table, because you get twice as many. Put in 3 flint, "
+					+ "3 sticks and 3 feathers.",
+				"bring {name} 32 arrows. 3 flint, 3 sticks and 3 feathers make 24 on a fletching table",
+				"Thank you! That's 32 arrows.",
+				"On the fletching table, 3 flint, 3 sticks and 3 feathers make 24 arrows. On a crafting table they'd only make "
+					+ "12.",
+				"Feathers are the hardest part to get, because they come from chickens. This way each feather makes 8 arrows.",
 				Items.ARROW, atLeast(Items.ARROW, 32), 8),
 
 			new LessonApi.Lesson(
-				"Last one. A crossbow. Made on the table. And before you go hunting a tripwire hook for it, do not. That is the point "
-					+ "of the lesson and you will see it the moment you lay the pieces out.",
-				"bring {name} a crossbow, made on the table",
-				"No tripwire hook. And a nugget of iron, not an ingot.",
-				"*works the lever once* There it is. Three sticks, two string, and one nugget of iron. No tripwire hook at all. And a "
-					+ "hook is another ingot and a stick and a plank on its own, so you have saved that twice over.",
-				"A bench wants a whole ingot and the hook besides. The table wants a ninth of one. And use the list down the side of "
-					+ "the board while you are there: click a recipe and it lays the pieces out of your pack for you, hold shift and it "
-					+ "lays out as many sets as you can afford. I watched a man fill that grid by hand for a year.",
+				"This is the last lesson. Would you make me a crossbow on the fletching table? You need 3 sticks, 2 string and "
+					+ "1 iron nugget. You don't need a tripwire hook.",
+				"bring {name} a crossbow. 3 sticks, 2 string and an iron nugget make one on a fletching table",
+				"Thank you! That's a good crossbow.",
+				"On a crafting table, a crossbow takes a whole iron ingot and a tripwire hook. On the fletching table, all the "
+					+ "iron you need is one nugget.",
+				"There's a list of recipes at the side of the fletching table. Click one and it puts the pieces in for you "
+					+ "from your bag. Hold shift when you click to put in as many as you can.",
 				Items.CROSSBOW, stack -> stack.is(Items.CROSSBOW), 12));
 	}
 }
