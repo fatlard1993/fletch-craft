@@ -5,6 +5,9 @@
 	],
 	"group": "Storage and crafting",
 	"versions": {
+		"2.2.11": [
+			"The fletcher's lessons tell you what to put on the fletching table, in plain words."
+		],
 		"2.2.9": [
 			"A block of wool comes apart into four string on the fletching table, not nine, so string and wool no longer make more of each other."
 		],
