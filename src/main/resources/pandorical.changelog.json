@@ -5,6 +5,9 @@
 	],
 	"group": "Storage and crafting",
 	"versions": {
+		"2.2.12": [
+			"What lay on the fletching bench comes back exactly as it was, however full your pack is."
+		],
 		"2.2.11": [
 			"The fletcher's lessons tell you what to put on the fletching table, in plain words."
 		],
