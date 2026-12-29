@@ -65,7 +65,26 @@ public final class HandCrafting implements FabricClientGameTest {
 				craft(player, player.containerMenu, "arrows on a bench opened again", Items.ARROW, 24,
 					new Item[] { f, f, f, k, k, k, e, e, e });
 			});
+
+			// Closed with a pack that has room for some of what lies in the grid: the rest is dropped, and nothing is made of it
+			server.runOnServer(s -> {
+				ServerPlayer player = connection.getServerPlayer();
+				// In creative the game throws away what does not fit.
+				player.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
+				for (int slot = 0; slot < 36; slot++) player.getInventory().setItem(slot, new ItemStack(slot == 9 ? Items.FLINT : Items.COBBLESTONE, slot == 9 ? 40 : 64));
+				player.containerMenu.getSlot(1).set(new ItemStack(Items.FLINT, 64));
+				player.closeContainer();
+			});
+			context.waitTicks(5);
+			server.runOnServer(s -> {
+				ServerPlayer player = connection.getServerPlayer();
+				int carried = player.getInventory().countItem(Items.FLINT);
+				int dropped = player.level().getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, player.getBoundingBox().inflate(16),
+					item -> item.getItem().is(Items.FLINT)).stream().mapToInt(item -> item.getItem().getCount()).sum();
+				if (carried != 64 || dropped != 40) throw new AssertionError("40 flint and 64 left on the bench came to " + carried + " carried and " + dropped + " dropped");
+			});
 		}
+		System.out.println("[fletch-craft test] PASSED HandCrafting");
 	}
 
 	private static void craft(ServerPlayer player, AbstractContainerMenu menu, String what, Item result, int count, Item[] cells) {

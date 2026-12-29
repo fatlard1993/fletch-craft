@@ -140,12 +140,7 @@ public class FletchCraft implements ModInitializer {
             shownResult.remove(player.getUUID());
             SimpleContainer container = craftingContainers.remove(player.getUUID());
             if (container != null) {
-                for (int i = 1; i < container.getContainerSize(); i++) {
-                    ItemStack stack = container.getItem(i);
-                    if (!stack.isEmpty()) {
-                        if (!player.getInventory().add(stack.copy())) player.drop(stack.copy(), false, Prediction.SERVER_ONLY);
-                    }
-                }
+                returnGrid(player, container);
                 container.clearContent();
             }
         });
@@ -414,9 +409,9 @@ public class FletchCraft implements ModInitializer {
         for (int slot = 1; slot <= GRID_SIDE * GRID_SIDE; slot++) {
             ItemStack stack = container.getItem(slot);
             if (stack.isEmpty()) continue;
-            if (!player.getInventory().add(stack.copy())) {
-                player.drop(stack.copy(), false, Prediction.SERVER_ONLY);
-            }
+            // What did not fit is left in the stack handed over, and is all there is to drop.
+            ItemStack left = stack.copy();
+            if (!player.getInventory().add(left)) player.drop(left, false, Prediction.SERVER_ONLY);
             container.setItem(slot, ItemStack.EMPTY);
         }
     }
